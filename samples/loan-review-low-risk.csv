@@ -1,0 +1,25 @@
+date,description,amount,type
+2026-01-05,Salary,18500,income
+2026-01-08,Rent,-4200,expense
+2026-01-12,Utilities,-620,expense
+2026-01-18,Daily consumption,-2600,expense
+2026-02-05,Salary,18800,income
+2026-02-08,Rent,-4200,expense
+2026-02-12,Utilities,-610,expense
+2026-02-20,Daily consumption,-2800,expense
+2026-03-05,Salary,18600,income
+2026-03-08,Rent,-4200,expense
+2026-03-12,Utilities,-590,expense
+2026-03-22,Daily consumption,-2700,expense
+2026-04-05,Salary,18900,income
+2026-04-08,Rent,-4200,expense
+2026-04-12,Utilities,-630,expense
+2026-04-20,Daily consumption,-2900,expense
+2026-05-05,Salary,18700,income
+2026-05-08,Rent,-4200,expense
+2026-05-12,Utilities,-600,expense
+2026-05-20,Daily consumption,-2750,expense
+2026-06-05,Salary,19000,income
+2026-06-08,Rent,-4200,expense
+2026-06-12,Utilities,-640,expense
+2026-06-20,Daily consumption,-2850,expense

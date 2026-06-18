@@ -1,0 +1,42 @@
+{
+  "approval_flow": {
+    "risk_reviewer_score_min": 60,
+    "branch_manager_loan_amount_min": 500000,
+    "compliance_score_min": 85,
+    "require_compliance_on_enforcement_record": true,
+    "roles": [
+      {
+        "role": "customer_manager",
+        "label": "客户经理",
+        "title": "客户经理首审",
+        "reason": "核对客户材料、征信摘要和规则命中情况",
+        "due_in_business_days": 3,
+        "priority": "normal"
+      },
+      {
+        "role": "risk_reviewer",
+        "label": "风险经理",
+        "title": "风险经理复核",
+        "reason": "风险总分达到风险经理复核阈值",
+        "due_in_business_days": 2,
+        "priority": "high"
+      },
+      {
+        "role": "branch_manager",
+        "label": "分行主管",
+        "title": "分行主管审批",
+        "reason": "贷款金额达到分行主管审批阈值",
+        "due_in_business_days": 2,
+        "priority": "high"
+      },
+      {
+        "role": "compliance_reviewer",
+        "label": "合规复核",
+        "title": "合规复核",
+        "reason": "存在合规关注事项或极高风险评分",
+        "due_in_business_days": 2,
+        "priority": "high"
+      }
+    ]
+  }
+}

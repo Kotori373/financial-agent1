@@ -1,0 +1,18 @@
+[
+  {
+    "due_date": "2026-04-10",
+    "paid_date": "2026-04-10",
+    "amount": 6500
+  },
+  {
+    "due_date": "2026-05-10",
+    "paid_date": "2026-05-15",
+    "amount": 6500
+  },
+  {
+    "due_date": "2026-06-10",
+    "paid_date": "",
+    "amount": 6500,
+    "status": "overdue"
+  }
+]

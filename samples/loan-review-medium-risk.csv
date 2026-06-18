@@ -1,0 +1,25 @@
+date,description,amount,type
+2026-01-05,Salary,15000,income
+2026-01-08,Rent,-3600,expense
+2026-01-16,Daily consumption,-3100,expense
+2026-01-25,Credit card repayment,-2400,expense
+2026-02-05,Salary,15200,income
+2026-02-08,Rent,-3600,expense
+2026-02-14,Business purchase,-5200,expense
+2026-02-25,Credit card repayment,-2500,expense
+2026-03-05,Salary,14800,income
+2026-03-08,Rent,-3600,expense
+2026-03-20,Daily consumption,-3300,expense
+2026-03-27,Online loan repayment,-1800,expense
+2026-04-05,Salary,15100,income
+2026-04-08,Rent,-3600,expense
+2026-04-18,Daily consumption,-3200,expense
+2026-04-25,Credit card repayment,-2600,expense
+2026-05-05,Salary,9600,income
+2026-05-08,Rent,-3600,expense
+2026-05-18,Daily consumption,-1800,expense
+2026-05-26,Online loan repayment,-2200,expense
+2026-06-05,Salary,14500,income
+2026-06-08,Rent,-3600,expense
+2026-06-15,Business purchase,-4500,expense
+2026-06-25,Credit card repayment,-2600,expense

@@ -1,0 +1,19 @@
+date,description,amount,type
+2026-01-05,Salary,22000,income
+2026-01-15,Housing installment,-6200,expense
+2026-01-20,Daily consumption,-4500,expense
+2026-02-05,Salary,22100,income
+2026-02-15,Housing installment,-6200,expense
+2026-02-20,Daily consumption,-4600,expense
+2026-03-05,Salary,21900,income
+2026-03-15,Housing installment,-6200,expense
+2026-03-20,Daily consumption,-4550,expense
+2026-04-05,Salary,22300,income
+2026-04-15,Housing installment,-6200,expense
+2026-04-20,Daily consumption,-4700,expense
+2026-05-05,Salary,22200,income
+2026-05-15,Housing installment,-6200,expense
+2026-05-20,Daily consumption,-4650,expense
+2026-06-05,Salary,22400,income
+2026-06-15,Housing installment,-6200,expense
+2026-06-20,Daily consumption,-4680,expense

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>银行信贷智能 Agent MVP</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Bank Credit Agent</p>
+        <h1>银行信贷智能 Agent MVP</h1>
+      </div>
+      <div class="header-actions">
+        <p class="header-note">本地规则引擎负责风险判断，Ollama qwen3:1.7b 可选用于生成报告。</p>
+        <label class="current-user-field">
+          当前登录用户
+          <select id="current-user-select"></select>
+        </label>
+        <span id="current-user-status" class="status" role="status"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel agent-dashboard-panel" aria-labelledby="agent-dashboard-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Agent Overview</p>
+            <h2 id="agent-dashboard-title">Agent 总览</h2>
+          </div>
+          <button id="refresh-agent-dashboard" class="secondary" type="button">刷新</button>
+        </div>
+        <div id="agent-dashboard" class="agent-dashboard" aria-live="polite">总览加载中...</div>
+      </section>
+
+      <section class="panel management-dashboard-panel" aria-labelledby="management-dashboard-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Management Cockpit</p>
+            <h2 id="management-dashboard-title">经营驾驶舱</h2>
+          </div>
+          <button id="refresh-management-dashboard" class="secondary" type="button">刷新</button>
+        </div>
+        <div id="management-dashboard" class="management-dashboard" aria-live="polite">经营驾驶舱加载中...</div>
+      </section>
+
+      <section class="panel storage-status-panel" aria-labelledby="storage-status-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Storage</p>
+            <h2 id="storage-status-title">系统存储状态</h2>
+          </div>
+          <button id="refresh-storage-status" class="secondary" type="button">刷新</button>
+        </div>
+        <div id="storage-status" class="storage-status" aria-live="polite">存储状态加载中...</div>
+      </section>
+
+      <section class="panel applications-panel" aria-labelledby="applications-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Applications</p>
+            <h2 id="applications-title">申请单工作台</h2>
+          </div>
+          <button id="refresh-applications" class="secondary" type="button">刷新</button>
+        </div>
+
+        <div class="application-controls">
+          <label>
+            当前状态
+            <select id="application-status-filter">
+              <option value="">全部</option>
+              <option value="waiting_documents">待补材料</option>
+              <option value="manual_review_required">待人工复核</option>
+              <option value="approved">已通过</option>
+              <option value="rejected">已拒绝</option>
+              <option value="submitted">已提交</option>
+            </select>
+          </label>
+          <span id="applications-status" class="status" role="status"></span>
+        </div>
+
+        <div id="applications-list" class="applications-list" aria-live="polite">申请单加载中...</div>
+        <div id="application-detail" class="application-detail" aria-live="polite">请选择一条申请单</div>
+      </section>
+
+      <section class="panel" aria-labelledby="loan-review-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Loan Review</p>
+            <h2 id="loan-review-title">贷款初审</h2>
+          </div>
+          <button id="fill-loan-sample" class="secondary" type="button">填入示例</button>
+        </div>
+
+        <form id="loan-review-form" class="form-grid">
+          <label>
+            客户姓名
+            <input name="customerName" type="text" placeholder="张三" required>
+          </label>
+          <label>
+            年龄
+            <input name="age" type="number" min="18" max="80" placeholder="35">
+          </label>
+          <label>
+            职业
+            <input name="occupation" type="text" placeholder="个体经营者">
+          </label>
+          <label>
+            贷款类型
+            <select name="loanType" required>
+              <option value="personal">个人消费贷</option>
+              <option value="business">小微经营贷</option>
+            </select>
+          </label>
+          <label>
+            贷款金额
+            <input name="loanAmount" type="number" min="1" placeholder="200000" required>
+          </label>
+          <label>
+            贷款期限（月）
+            <input name="termMonths" type="number" min="1" placeholder="36" required>
+          </label>
+          <label>
+            年利率（%）
+            <input name="annualRate" type="number" min="0" step="0.01" placeholder="4.8" required>
+          </label>
+          <label>
+            月收入
+            <input name="monthlyIncome" type="number" min="0" placeholder="18000" required>
+          </label>
+          <label>
+            已有月负债
+            <input name="existingDebt" type="number" min="0" placeholder="2000">
+          </label>
+          <fieldset class="wide credit-summary">
+            <legend>征信摘要</legend>
+            <label>
+              征信评分
+              <input name="creditScore" type="number" min="1" max="1000" placeholder="720" required>
+            </label>
+            <label>
+              近 24 个月逾期次数
+              <input name="overdueCount24m" type="number" min="0" step="1" placeholder="0" required>
+            </label>
+            <label>
+              当前贷款笔数
+              <input name="activeLoanCount" type="number" min="0" step="1" placeholder="1" required>
+            </label>
+            <label>
+              信用卡使用率（%）
+              <input name="creditCardUtilization" type="number" min="0" step="0.01" placeholder="30" required>
+            </label>
+            <label>
+              近 3 个月征信查询次数
+              <input name="inquiryCount3m" type="number" min="0" step="1" placeholder="1" required>
+            </label>
+            <label class="inline-check credit-check">
+              <input name="hasEnforcementRecord" type="checkbox">
+              存在司法执行记录
+            </label>
+          </fieldset>
+          <fieldset class="wide checks">
+            <legend>已提交材料</legend>
+            <label><input name="docs" type="checkbox" value="id_card"> 身份证明</label>
+            <label><input name="docs" type="checkbox" value="income_proof"> 收入证明</label>
+            <label><input name="docs" type="checkbox" value="credit_authorization"> 征信授权</label>
+            <label><input name="docs" type="checkbox" value="bank_statement"> 银行流水</label>
+            <label><input name="docs" type="checkbox" value="loan_purpose"> 贷款用途证明</label>
+            <label><input name="docs" type="checkbox" value="business_license"> 营业执照</label>
+            <label><input name="docs" type="checkbox" value="tax_record"> 纳税记录</label>
+          </fieldset>
+          <label class="wide">
+            银行流水 CSV
+            <textarea name="statementCsv" rows="8" required></textarea>
+          </label>
+          <div class="upload-row wide">
+            <label class="file-field">
+              选择 CSV 文件
+              <input id="loan-statement-file" type="file" accept=".csv,text/csv,text/plain">
+            </label>
+            <button id="parse-loan-statement" class="secondary" type="button">解析预览</button>
+          </div>
+          <div id="loan-statement-preview" class="statement-preview wide">尚未解析流水</div>
+          <label class="wide inline-check">
+            <input name="useOllama" type="checkbox">
+            使用本地 Ollama qwen3:1.7b 生成报告
+          </label>
+          <div class="actions wide">
+            <button type="submit">生成初审报告</button>
+            <span id="loan-status" class="status" role="status"></span>
+          </div>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <div class="result-line">
+            <span>风险等级</span>
+            <strong id="loan-risk-level" class="risk-badge muted">待提交</strong>
+          </div>
+          <div class="risk-score" id="loan-risk-score">风险总分：待提交</div>
+          <div id="loan-agent-confidence" class="agent-confidence">Agent 置信度：待提交</div>
+          <div id="loan-agent-decision" class="agent-decision">
+            <div class="summary-line" id="loan-application-status">申请状态：待提交</div>
+          </div>
+          <div>
+            <h3>Agent 执行轨迹</h3>
+            <div id="loan-audit-trail" class="audit-trail">暂无执行轨迹</div>
+          </div>
+          <div class="summary-line" id="loan-statement-summary">流水解析：待提交</div>
+          <div class="summary-line" id="loan-metrics-summary">还款测算：待提交</div>
+          <div>
+            <h3>触发规则</h3>
+            <ul id="loan-triggered-rules" class="rules-list"></ul>
+          </div>
+          <div>
+            <h3>规则解释</h3>
+            <div id="loan-rule-evaluations" class="rule-table"></div>
+          </div>
+          <div>
+            <h3>风险追溯</h3>
+            <div id="loan-risk-traceability" class="risk-traceability"></div>
+          </div>
+          <div>
+            <h3>报告文本</h3>
+            <pre id="loan-report-text" class="report-text">暂无报告</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="post-loan-monitor-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Post-loan Monitor</p>
+            <h2 id="post-loan-monitor-title">贷后风险监控</h2>
+          </div>
+          <button id="fill-monitor-sample" class="secondary" type="button">填入示例</button>
+        </div>
+
+        <form id="post-loan-monitor-form" class="form-grid">
+          <label>
+            客户姓名
+            <input name="customerName" type="text" placeholder="李四" required>
+          </label>
+          <label>
+            客户编号
+            <input name="customerId" type="text" placeholder="CUST-10086">
+          </label>
+          <label>
+            监控日期
+            <input name="asOf" type="date" value="2026-06-12">
+          </label>
+          <label class="wide">
+            最新流水 CSV
+            <textarea name="statementCsv" rows="8" required></textarea>
+          </label>
+          <div class="upload-row wide">
+            <label class="file-field">
+              选择 CSV 文件
+              <input id="monitor-statement-file" type="file" accept=".csv,text/csv,text/plain">
+            </label>
+            <button id="parse-monitor-statement" class="secondary" type="button">解析预览</button>
+          </div>
+          <div id="monitor-statement-preview" class="statement-preview wide">尚未解析流水</div>
+          <div class="repayment-editor wide">
+            <div class="repayment-actions">
+              <strong>还款记录</strong>
+              <div>
+                <button id="add-repayment-row" class="secondary compact" type="button">添加一期</button>
+                <button id="fill-normal-repayments" class="secondary compact" type="button">正常示例</button>
+                <button id="fill-warning-repayments" class="secondary compact" type="button">逾期示例</button>
+              </div>
+            </div>
+            <div class="repayment-table" id="repayment-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>应还日期</th>
+                    <th>实际还款日期</th>
+                    <th>金额</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="repayment-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <label class="wide inline-check">
+            <input name="useOllama" type="checkbox">
+            使用本地 Ollama qwen3:1.7b 生成报告
+          </label>
+          <div class="actions wide">
+            <button type="submit">生成预警报告</button>
+            <span id="monitor-status" class="status" role="status"></span>
+          </div>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <div class="result-line">
+            <span>风险等级</span>
+            <strong id="monitor-risk-level" class="risk-badge muted">待提交</strong>
+          </div>
+          <div class="risk-score" id="monitor-risk-score">风险总分：待提交</div>
+          <div class="summary-line" id="monitor-statement-summary">流水解析：待提交</div>
+          <div>
+            <h3>触发规则</h3>
+            <ul id="monitor-triggered-rules" class="rules-list"></ul>
+          </div>
+          <div>
+            <h3>规则解释</h3>
+            <div id="monitor-rule-evaluations" class="rule-table"></div>
+          </div>
+          <div>
+            <h3>报告文本</h3>
+            <pre id="monitor-report-text" class="report-text">暂无报告</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel notifications-panel" aria-labelledby="notifications-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Notifications</p>
+            <h2 id="notifications-title">通知中心</h2>
+          </div>
+          <button id="refresh-notifications" class="secondary" type="button">刷新</button>
+        </div>
+
+        <div class="agent-task-controls">
+          <label>
+            通知状态
+            <select id="notification-status-filter">
+              <option value="pending">待处理</option>
+              <option value="read">已读</option>
+              <option value="reminded">已催办</option>
+              <option value="closed">已关闭</option>
+              <option value="">全部</option>
+            </select>
+          </label>
+          <span id="notifications-status" class="status" role="status"></span>
+        </div>
+
+        <div id="notifications-list" class="notifications-list" aria-live="polite">通知加载中...</div>
+      </section>
+
+      <section class="panel agent-tasks-panel" aria-labelledby="agent-tasks-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Agent Tasks</p>
+            <h2 id="agent-tasks-title">Agent 待办工作台</h2>
+          </div>
+          <button id="refresh-agent-tasks" class="secondary" type="button">刷新</button>
+        </div>
+
+        <div class="agent-task-controls">
+          <label>
+            待办范围
+            <select id="agent-task-scope-filter">
+              <option value="mine">我的待办</option>
+              <option value="all">全部待办</option>
+            </select>
+          </label>
+          <label>
+            处理状态
+            <select id="agent-task-status-filter">
+              <option value="open">未处理</option>
+              <option value="overdue">已超时</option>
+              <option value="done">已处理</option>
+              <option value="">全部</option>
+            </select>
+          </label>
+          <span id="agent-tasks-status" class="status" role="status"></span>
+        </div>
+
+        <div id="agent-tasks-list" class="agent-tasks-list" aria-live="polite">待办加载中...</div>
+        <div id="agent-task-flow" class="agent-task-flow" aria-live="polite"></div>
+      </section>
+
+      <section class="panel exception-tasks-panel" aria-labelledby="exception-tasks-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Exception Queue</p>
+            <h2 id="exception-tasks-title">异常任务队列</h2>
+          </div>
+          <button id="refresh-exception-tasks" class="secondary" type="button">刷新</button>
+        </div>
+
+        <div class="agent-task-controls">
+          <label>
+            处理状态
+            <select id="exception-task-status-filter">
+              <option value="open">未处理</option>
+              <option value="retried">已重试</option>
+              <option value="ignored">已忽略</option>
+              <option value="escalated">已转人工</option>
+              <option value="">全部</option>
+            </select>
+          </label>
+          <span id="exception-tasks-status" class="status" role="status"></span>
+        </div>
+
+        <div id="exception-tasks-list" class="exception-tasks-list" aria-live="polite">异常任务加载中...</div>
+      </section>
+
+      <section class="panel permission-matrix-panel" aria-labelledby="permission-matrix-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Permission Matrix</p>
+            <h2 id="permission-matrix-title">权限矩阵</h2>
+          </div>
+          <div class="detail-actions">
+            <button id="refresh-permission-matrix" class="secondary" type="button">恢复当前矩阵</button>
+            <button id="save-permission-matrix" type="button">保存权限矩阵</button>
+          </div>
+        </div>
+        <div class="permission-matrix-toolbar">
+          <span id="permission-matrix-status" class="status" role="status"></span>
+        </div>
+        <div id="role-responsibilities" class="role-responsibilities" aria-live="polite">岗位职责加载中...</div>
+        <div id="permission-matrix" class="permission-matrix" aria-live="polite">权限矩阵加载中...</div>
+        <div class="rule-version-records">
+          <div class="rule-version-head">
+            <h3>权限矩阵发布记录</h3>
+            <button id="refresh-permission-matrix-versions" class="secondary compact" type="button">刷新</button>
+          </div>
+          <div id="permission-matrix-versions-list" class="rule-versions-list" aria-live="polite">加载中...</div>
+        </div>
+      </section>
+
+      <section class="panel reports-panel" aria-labelledby="reports-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Reports</p>
+            <h2 id="reports-title">报告记录</h2>
+          </div>
+          <button id="refresh-reports" class="secondary" type="button">刷新</button>
+        </div>
+
+        <div class="report-controls">
+          <label>
+            类型
+            <select id="report-type-filter">
+              <option value="">全部</option>
+              <option value="loan_review">贷款初审</option>
+              <option value="post_loan_monitor">贷后监控</option>
+            </select>
+          </label>
+          <label>
+            风险等级
+            <select id="report-risk-filter">
+              <option value="">全部</option>
+              <option value="低风险">低风险</option>
+              <option value="中风险">中风险</option>
+              <option value="高风险">高风险</option>
+              <option value="正常">正常</option>
+              <option value="关注">关注</option>
+              <option value="预警">预警</option>
+              <option value="高危">高危</option>
+            </select>
+          </label>
+          <span id="reports-status" class="status" role="status"></span>
+        </div>
+
+        <div id="reports-list" class="reports-list" aria-live="polite"></div>
+
+        <div class="report-detail-head">
+          <h3>报告详情</h3>
+          <div class="detail-actions">
+            <button id="toggle-report-json" class="secondary" type="button" disabled>查看 JSON</button>
+            <button id="download-report" class="secondary" type="button" disabled>下载 JSON</button>
+          </div>
+        </div>
+        <div id="report-detail" class="business-detail">请选择一条报告记录</div>
+        <pre id="report-raw-json" class="report-text hidden"></pre>
+      </section>
+
+      <section class="panel decision-replay-panel" aria-labelledby="decision-replay-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Decision Replay</p>
+            <h2 id="decision-replay-title">决策回放与影响评估</h2>
+          </div>
+          <button id="refresh-decision-replay-options" class="secondary" type="button">刷新报告</button>
+        </div>
+
+        <div class="decision-replay-controls">
+          <label>
+            历史贷款初审报告
+            <select id="decision-replay-report-select"></select>
+          </label>
+          <label>
+            批量数量
+            <input id="decision-replay-limit" type="number" min="1" max="50" value="10">
+          </label>
+          <div class="decision-replay-actions">
+            <button id="run-decision-replay" type="button">回放选中报告</button>
+            <button id="run-decision-replay-batch" class="secondary" type="button">批量评估</button>
+          </div>
+          <span id="decision-replay-status" class="status" role="status"></span>
+        </div>
+
+        <div class="decision-replay-body">
+          <div id="decision-replay-result" class="decision-replay-result">尚未运行决策回放</div>
+        </div>
+      </section>
+
+      <section class="panel rules-config-panel" aria-labelledby="rules-config-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Rule Config</p>
+            <h2 id="rules-config-title">规则配置</h2>
+          </div>
+          <div class="detail-actions">
+            <button id="load-rules-config" class="secondary" type="button">恢复当前配置</button>
+            <button id="create-rule-change-request" type="button">提交变更申请</button>
+          </div>
+        </div>
+
+        <form id="rules-config-form" class="rules-config-form">
+          <div id="rules-config-list" class="rules-config-list">配置加载中...</div>
+          <div class="actions rules-config-actions">
+            <span id="rules-config-status" class="status" role="status"></span>
+          </div>
+        </form>
+
+        <div class="rule-version-records">
+          <div class="rule-version-head">
+            <h3>策略发布记录</h3>
+            <button id="refresh-rule-versions" class="secondary compact" type="button">刷新</button>
+          </div>
+          <div id="rule-versions-list" class="rule-versions-list" aria-live="polite">加载中...</div>
+        </div>
+
+        <div class="rule-version-records">
+          <div class="rule-version-head">
+            <h3>规则变更申请</h3>
+            <button id="refresh-rule-change-requests" class="secondary compact" type="button">刷新</button>
+          </div>
+          <div id="rule-change-requests-list" class="rule-change-requests-list" aria-live="polite">加载中...</div>
+        </div>
+      </section>
+
+      <section class="panel approval-policy-panel" aria-labelledby="approval-policy-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Approval Policy</p>
+            <h2 id="approval-policy-title">审批策略配置</h2>
+          </div>
+          <div class="detail-actions">
+            <button id="load-approval-policy" class="secondary" type="button">恢复当前审批策略</button>
+            <button id="save-approval-policy" type="button">保存审批策略</button>
+          </div>
+        </div>
+
+        <form id="approval-policy-form" class="approval-policy-form">
+          <div id="approval-policy-list" class="approval-policy-list">审批策略加载中...</div>
+          <div>
+            <h3>审批角色</h3>
+            <div id="approval-policy-roles" class="approval-policy-roles">审批角色加载中...</div>
+          </div>
+          <div class="actions rules-config-actions">
+            <span id="approval-policy-status" class="status" role="status"></span>
+          </div>
+        </form>
+
+        <div class="rule-version-records">
+          <div class="rule-version-head">
+            <h3>审批策略发布记录</h3>
+            <button id="refresh-approval-policy-versions" class="secondary compact" type="button">刷新</button>
+          </div>
+          <div id="approval-policy-versions-list" class="rule-versions-list" aria-live="polite">加载中...</div>
+        </div>
+      </section>
+
+      <section class="panel rules-sandbox-panel" aria-labelledby="rules-sandbox-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Rule Sandbox</p>
+            <h2 id="rules-sandbox-title">规则调参沙盒</h2>
+          </div>
+          <button id="run-rules-sandbox" type="button">运行沙盒对比</button>
+        </div>
+
+        <div class="rules-sandbox-body">
+          <div id="rules-sandbox-result" class="rules-sandbox-result">尚未运行沙盒</div>
+          <span id="rules-sandbox-status" class="status" role="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

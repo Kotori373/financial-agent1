@@ -1,0 +1,62 @@
+{
+  "loan_type": "personal",
+  "customer": {
+    "name": "Zhang San",
+    "age": 35,
+    "occupation": "Small business owner"
+  },
+  "loan": {
+    "amount": 200000,
+    "annual_rate_percent": 4.8,
+    "term_months": 36,
+    "monthly_income": 18000,
+    "existing_monthly_debt": 2000
+  },
+  "credit_summary": {
+    "score": 720,
+    "overdue_count_24m": 0,
+    "active_loan_count": 1,
+    "credit_card_utilization": 0.3,
+    "inquiry_count_3m": 1,
+    "has_enforcement_record": false
+  },
+  "submitted_documents": ["id_card", "bank_statement", "loan_purpose"],
+  "transactions": [
+    {
+      "date": "2026-01-05",
+      "description": "Salary",
+      "amount": 18000,
+      "type": "income"
+    },
+    {
+      "date": "2026-01-08",
+      "description": "Rent",
+      "amount": -4500,
+      "type": "expense"
+    },
+    {
+      "date": "2026-02-05",
+      "description": "Salary",
+      "amount": 17000,
+      "type": "income"
+    },
+    {
+      "date": "2026-02-12",
+      "description": "Large transfer",
+      "amount": -15000,
+      "type": "expense"
+    },
+    {
+      "date": "2026-03-05",
+      "description": "Salary",
+      "amount": 9000,
+      "type": "income"
+    },
+    {
+      "date": "2026-03-15",
+      "description": "Online loan repayment",
+      "amount": -2500,
+      "type": "expense"
+    }
+  ]
+}

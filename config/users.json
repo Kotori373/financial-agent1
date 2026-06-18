@@ -1,0 +1,73 @@
+{
+  "roles": [
+    {
+      "role": "customer_manager",
+      "label": "客户经理",
+      "data_scope": "own"
+    },
+    {
+      "role": "risk_reviewer",
+      "label": "风险经理",
+      "data_scope": "assigned"
+    },
+    {
+      "role": "branch_manager",
+      "label": "分行主管",
+      "data_scope": "branch"
+    },
+    {
+      "role": "compliance_reviewer",
+      "label": "合规复核",
+      "data_scope": "assigned"
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch-shanghai",
+      "name": "上海分行"
+    }
+  ],
+  "departments": [
+    {
+      "id": "dept-retail",
+      "name": "零售信贷部",
+      "branch_id": "branch-shanghai"
+    },
+    {
+      "id": "dept-risk",
+      "name": "风险管理部",
+      "branch_id": "branch-shanghai"
+    },
+    {
+      "id": "dept-compliance",
+      "name": "合规管理部",
+      "branch_id": "branch-shanghai"
+    }
+  ],
+  "users": [
+    {
+      "id": "customer-manager-a",
+      "name": "客户经理A",
+      "role": "customer_manager",
+      "department_id": "dept-retail"
+    },
+    {
+      "id": "risk-manager-a",
+      "name": "风险经理A",
+      "role": "risk_reviewer",
+      "department_id": "dept-risk"
+    },
+    {
+      "id": "branch-manager-a",
+      "name": "分行主管A",
+      "role": "branch_manager",
+      "department_id": "dept-risk"
+    },
+    {
+      "id": "compliance-reviewer-a",
+      "name": "合规专员A",
+      "role": "compliance_reviewer",
+      "department_id": "dept-compliance"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "roles": {
+    "customer_manager": {
+      "label": "客户经理",
+      "actions": ["complete_task", "resubmit_documents", "manual_review", "remind_task"],
+      "task_types": ["document_request", "manual_review"],
+      "approval_roles": ["customer_manager"],
+      "can_view_all_tasks": false
+    },
+    "risk_reviewer": {
+      "label": "风险经理",
+      "actions": ["complete_task", "manual_review", "remind_task"],
+      "task_types": ["manual_review"],
+      "approval_roles": ["risk_reviewer"],
+      "can_view_all_tasks": false
+    },
+    "branch_manager": {
+      "label": "分行主管",
+      "actions": ["complete_task", "manual_review", "remind_task"],
+      "task_types": ["manual_review"],
+      "approval_roles": ["branch_manager"],
+      "can_view_all_tasks": false
+    },
+    "compliance_reviewer": {
+      "label": "合规复核",
+      "actions": ["complete_task", "manual_review", "remind_task"],
+      "task_types": ["manual_review"],
+      "approval_roles": ["compliance_reviewer"],
+      "can_view_all_tasks": false
+    }
+  }
+}

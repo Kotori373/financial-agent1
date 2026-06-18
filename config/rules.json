@@ -1,0 +1,65 @@
+{
+  "loan_review": {
+    "score_cap": 100,
+    "rules": {
+      "declared_income": {
+        "high_score": 40
+      },
+      "payment_to_income": {
+        "medium_min": 0.35,
+        "high_above": 0.5,
+        "medium_score": 15,
+        "high_score": 35
+      },
+      "debt_to_income": {
+        "medium_min": 0.4,
+        "high_above": 0.6,
+        "medium_score": 20,
+        "high_score": 40
+      },
+      "income_consistency": {
+        "medium_above": 0.3,
+        "high_above": 1,
+        "medium_score": 15,
+        "high_score": 40
+      },
+      "balance_coverage": {
+        "high_score": 35
+      },
+      "income_volatility": {
+        "medium_above": 0.4,
+        "medium_score": 15
+      },
+      "abnormal_transactions": {
+        "medium_min": 2,
+        "medium_score": 10
+      },
+      "credit_score": {
+        "high_risk_below": 600,
+        "high_score": 45
+      },
+      "credit_overdue_24m": {
+        "high_risk_min": 3,
+        "high_score": 45
+      },
+      "active_loan_count": {
+        "medium_min": 5,
+        "medium_score": 10
+      },
+      "credit_card_utilization": {
+        "medium_above": 0.8,
+        "medium_score": 15
+      },
+      "credit_inquiry_3m": {
+        "medium_min": 6,
+        "medium_score": 10
+      },
+      "enforcement_record": {
+        "high_score": 50
+      },
+      "missing_documents": {
+        "medium_score": 10
+      }
+    }
+  }
+}
